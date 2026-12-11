@@ -1,20 +1,20 @@
-=== {eac}SoftwareRegistry WooCommerce Webhook Endpoints  ===
+=== {eac}SoftwareRegistry Webhook Endpoints for WooCommerce  ===
 Plugin URI:         https://swregistry.earthasylum.com/webhooks-for-woocommerce/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.1.7
-Last Updated:       30-Aug-2026
-Requires at least:  5.8
-Tested up to:       7.1
-Requires PHP:       8.1
+Stable tag:         1.1.8
+Last Updated:       11-Dec-2026
+Requires at least:  5.9
+Tested up to:       7.2
+Requires PHP:       8.2
 Contributors:       kevinburkholder
 Donate link:        https://github.com/sponsors/EarthAsylum
 License:            GPLv3 or later
 License URI:        https://www.gnu.org/licenses/gpl.html
-Tags:               software registration, software registry, software license, WooCommerce, Webhooks, subscriptions, {eac}SoftwareRegistry
+Tags:               software registration, software license, WooCommerce Webhooks, subscriptions, {eac}SoftwareRegistry
 WordPress URI:      https://wordpress.org/plugins/eacsoftwareregistry-webhook-endpoints
 Github URI:         https://github.com/EarthAsylum/eacSoftwaReregistry-webhook-endpoints
 
-Enables the use of WooCommerce Webhooks to create or update a software registration in {eac}SoftwareRegistry when an order or subscription is created or updated.
+Enables use of WooCommerce Webhooks to update a software registration in {eac}SoftwareRegistry when an order or subscription is created or updated.
 
 == Description ==
 
@@ -221,6 +221,14 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 1.1.8 – December 11, 2026 =
+
++	Compatible with WordPress 7.2.
++	Updated WordPress Requires at least to 5.9.
++	Updated Requires PHP to 8.2.
++	Addressed concerns generated from WordPress Plugin Checker.
++	Implemented new `dependency.php` script for automation of dependency installation.
 
 = Version 1.1.7 – August 30, 2026 =
 

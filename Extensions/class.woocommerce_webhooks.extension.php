@@ -7,15 +7,17 @@ namespace EarthAsylumConsulting\Extensions;
  * @category	WordPress Plugin
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright	Copyright (c) 2025 EarthAsylum Consulting <www.earthasylum.com>
+ * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
  */
+
+if (! defined( 'ABSPATH' )) exit;
 
 class woocommerce_webhooks extends \EarthAsylumConsulting\abstract_extension
 {
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '25.0904.1';
+	const VERSION	= '26.1211.1';
 
 	/**
 	 * @var string extension tab name
@@ -145,7 +147,7 @@ class woocommerce_webhooks extends \EarthAsylumConsulting\abstract_extension
 			if ($hash == $authKey)
 			{
 				$this->webhookAction = $rest->get_header( 'x-wc-webhook-topic' );
-				$origin = parse_url($rest->get_header( 'x-wc-webhook-source' ));
+				$origin = wp_parse_url($rest->get_header( 'x-wc-webhook-source' ));
 				$this->webhookSource = $origin['host'];
 				// allow CORS origin
 				$origin = $origin['scheme'].'://'.$origin['host'];
@@ -174,6 +176,7 @@ class woocommerce_webhooks extends \EarthAsylumConsulting\abstract_extension
 				}
 			}
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		else if (isset($_POST['webhook_id']))
 		{
 			// test ping from woo when the webhook is first created
@@ -979,9 +982,9 @@ class woocommerce_webhooks extends \EarthAsylumConsulting\abstract_extension
 			"SELECT meta1.meta_value as trans_id, meta1.post_id, meta2.meta_value as key_id" .
 			" FROM ".$wpdb->postmeta." AS meta1" .
 			" INNER JOIN ".$wpdb->postmeta." AS meta2 ON ( meta1.post_id = meta2.post_id )" .
-			" WHERE meta1.meta_key = '_registry_transid' AND meta1.meta_value LIKE '$trans_id%'" .
+			" WHERE meta1.meta_key = '_registry_transid' AND meta1.meta_value LIKE %s" .
 			"   AND meta2.meta_key = '_registry_key'";
-		$posts = $wpdb->get_results( $sql, OBJECT_K );
+		$posts = $wpdb->get_results( $wpdb->prepare($sql,"{$trans_id}%"), OBJECT_K );
 
 		//$this->plugin->logDebug([$sql,(array)$posts],__METHOD__);
 
